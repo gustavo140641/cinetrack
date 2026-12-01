@@ -97,8 +97,13 @@ function App() {
       aoBuscar={setBusca}
       aoAdicionar={() => setEditando({})}
     />
-    <Filtros ativo={status}
-      aoMudar={setStatus} />
+    <Filtros
+      ativo={status}
+      aoMudar={setStatus}
+    />
+    <p className="contador">
+      Exibindo {visiveis.length} de {filmes.length} filmes
+    </p>
     <main>{conteudo}</main>
     {editando !== null && (
       <ModalFilme
