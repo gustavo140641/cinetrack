@@ -139,8 +139,8 @@ document.addEventListener("keydown", (e) => {
     }
 });
 
-const cancelar = document.getElementById("btn-cancelar");
-btn-cancelar.addEventListener("click", () => {
+const btn_cancelar = document.getElementById("btn-cancelar");
+btn_cancelar.addEventListener("click", () => {
     salvar();
     fechar();
 });
@@ -281,6 +281,7 @@ const gerarId = (lista) =>
 
 let termoAtual = "";
 let statusAtual = "todos";
+let ordenacaoAtual = "titulo";
 
 function aplicarFiltros(lista, opcoes) {
     const termo = opcoes.termo.toLowerCase();
@@ -289,11 +290,38 @@ function aplicarFiltros(lista, opcoes) {
         .filter((f) => opcoes.status === "todos" || f.status === opcoes.status);
 }
 
+function ordenarFilmes(lista, criterio) {
+    const copia = [...lista];
+
+    if (criterio === "titulo") {
+        return copia.sort((a, b) =>
+            a.titulo.localeCompare(b.titulo, "pt-BR")
+        );
+    }
+    if (criterio === "ano") {
+        return copia.sort((a, b) => a.ano - b.ano);
+    }
+    if (criterio === "nota") {
+        return copia.sort((a, b) => b.nota - a.nota);
+    }
+
+    return copia;
+}
+
 function atualizar() {
-    const visiveis = aplicarFiltros(filmes,
+    const filtrados = aplicarFiltros(filmes,
         { termo: termoAtual, status: statusAtual });
+    const visiveis = ordenarFilmes(filtrados, ordenacaoAtual);
+
     renderizarCards(visiveis);
 }
+
+const ordenar = document.querySelector("#ordenar");
+
+ordenar.addEventListener("change", (e) => {
+    ordenacaoAtual = e.target.value;
+    atualizar();
+});
 
 function debounce(fn, ms = 300) {
     let timer;
